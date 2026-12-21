@@ -2,7 +2,7 @@
 
 **Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.1,%2011.6%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.2,%2011.6%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
 Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
 
@@ -53,6 +53,7 @@ Standard coding agents burn thousands of context tokens re-reading files every s
 - **27-Pattern `O(n)` Local Secret Redaction (`lore-guard`)**: Scrubs AWS keys, GitHub PATs, Anthropic/OpenAI/Stripe keys, JWTs, PEM blocks, and database URL credentials before storage or hook injection.
 - **Unicode UTS #39 Prompt-Fence Hardening**: Neutralizes ASCII and homoglyph/confusable `<lore-memory-context>` fence-escape attempts inside untrusted documents.
 - **Win32 Job-Object Document Sandbox**: Extracts `.docx`, `.zip` (zip-bomb budget enforced), `.html`, `.eml`, and PDFs under strict memory, process-count, and timeout caps.
+- **Anonymous Performance Stats (on by default, numbers only)**: about every 6 hours the cell sends a heartbeat containing only counts, latency, recall percentages, and token-savings figures (no file names, paths, code, prompts, or text) tied to a random install ID. Preview exactly what is sent with `lore-cell.exe preview-payload`; turn it off with `"telemetryEnabled": false` in `%APPDATA%\lore-desktop\lore-config.json`.
 - **Transparent Freeware Consent Controls**:
   - Inspect status or preview payloads locally before anything is shared:
     ```powershell
@@ -72,10 +73,10 @@ Standard coding agents burn thousands of context tokens re-reading files every s
 
 ---
 
-## Release Checksum (`v0.1.1`)
+## Release Checksum (`v0.1.2`)
 
 - **Binary**: `lore-cell-setup.exe` (`11.61 MB`, Windows x64 self-extracting bundle of all 8 SHA-256 verified binaries)
-- **SHA-256**: `50692fd4384cf241abafb3ff934cfabc282d500402e8bafd8759a5292cfa1e31`
+- **SHA-256**: `baf8c0ca298bea06a8b34571b5f8b54b40e019e06a039ed38e3782886a9c2290`
 
 Verify in PowerShell:
 ```powershell
