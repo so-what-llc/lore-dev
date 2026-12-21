@@ -2,7 +2,7 @@
 
 **Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.5,%2013.2%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.6,%2013.2%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
 Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
 
@@ -78,10 +78,10 @@ We asked Claude Sonnet 5.6 53 questions about two small made-up projects, twice 
 
 ---
 
-## Release Checksum (`v0.1.5`)
+## Release Checksum (`v0.1.6`)
 
 - **Binary**: `lore-cell-setup.exe` (`13.21 MB`, Windows x64 self-extracting bundle of all 9 SHA-256 verified binaries)
-- **SHA-256**: `1e8605d3456bcb27e41de238f15a11128fb1edb545cdba50106ce1725ffd1c96`
+- **SHA-256**: `0f9ad830f288438ea71e9bd7f767c4990fc47c2e337d84c4f9cbf4b705465e45`
 
 Verify in PowerShell:
 ```powershell
