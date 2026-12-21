@@ -30,15 +30,20 @@ Verify your installation anytime:
 
 ## Why AI Coding Agents Perform Better With Lore Dev
 
-Standard coding agents burn thousands of context tokens re-reading files every session, re-inventing existing repo scripts, and getting hijacked by outdated notes or test fixtures. Lore Dev replaces raw context dumping with four deterministic Rust subsystems:
+Coding agents forget what you decided last week, so they search the project again or guess. Lore Dev remembers past sessions and hands your agent the relevant notes with your question.
 
-| Capability | Measured Result | Baseline Comparison |
-|---|---:|---|
-| **Token Efficiency** | **`96.1%` fewer tokens** (`58.5%` vs. unlayered chunk RAG) | Progressive disclosure (`~35`-token search hits + deduplicated turn deltas) vs. static `CLAUDE.md` / full-file reads |
-| **4-Layer General-to-Specific Data Stack** | **`100.0%` ready-made accuracy** (`0.0%` stale/plan contamination) | Unlayered flat chunks (`33.3%` ready-made accuracy, `50.0%` stale config / unexecuted plan contamination) |
-| **Weighted Vault Knowledge Graph (VKG)** | **`80.0%` accuracy / `0.0%` mock hijack rate** | Unweighted flat nodes (`40.0%` accuracy, `100.0%` test-fixture/scratch keyword hijack rate) |
-| **Day-0 Multi-Domain Coding Pickup** | **`95.0%` Recall@1 / `100.0%` Recall@3** (`100.0%` VKG script link) | Pre-trained across Databases, GitHub/Git, CI/CD, Auth/TLS, and Infra/APIs on cold install |
-| **Paraphrase Recall & Hook Speed** | **`95.7%` Recall@1 / `100.0%` Recall@5** (`2–11 ms` hooks) | `6x–66x` faster cold-start hooks & MCP than Node.js / Python equivalents |
+We asked Claude Sonnet 5.6 53 questions about two small made-up projects, twice each, with and without Lore Dev v0.1.5:
+
+| Measured with real Claude runs | Without Lore Dev | With Lore Dev |
+|---|---:|---:|
+| **Correct: things said in past sessions** (26 questions) | 2% | **100%** |
+| **Correct: things found in project files** (13 questions) | 100% | 100% |
+| **Correct: general knowledge** (14 questions) | 100% | 100% |
+| **Correct: all questions** | 52% | **100%** |
+| **Tokens read per question** | 33,843 | **23,088** (32% fewer) |
+| **Cost per question** | $0.012 | **$0.009** (25% less) |
+
+**How to read this:** it is a small test we wrote ourselves, and some of these questions helped us find and fix bugs, so treat 100% as a best case. About half the questions depend on past sessions, which is where Lore Dev helps. On general questions it adds a little cost and no accuracy. This does not measure how well an agent writes code.
 
 ### How the 4-Layer Data Stack Works
 1. **Layer 0 — Short-Term Working Memory (`/stm`)**: Capped 7-section active task & handoff state (`<= 6,000` chars) kept strictly out of long-term vector chunks (`0.0%` scratchpad pollution).
