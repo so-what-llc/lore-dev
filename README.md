@@ -12,7 +12,7 @@
 
 Works with **Claude Code** · **OpenAI Codex** · **Google Antigravity** · **Cursor**
 
-[Benchmarks](#benchmarks) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Privacy](#privacy) · [FAQ](#faq)
+[Benchmarks](#benchmarks) · [Savings](#-show-me-the-money) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Privacy](#privacy) · [FAQ](#faq)
 
 </div>
 
@@ -35,6 +35,28 @@ Yes, the smartest model in the test scored zero. It isn't dumb. Nobody told it w
 <br>
 <sub>Lore Dev v0.1.5, our own project-memory test. <a href="docs/BENCHMARKS.md">How we tested</a></sub>
 </div>
+
+## 💸 Show me the money
+
+**The cheapest Claude with Lore Dev beat the most expensive Claude without it. For about 1/40 of the price.**
+
+| Per 1,000 questions about a project | Cost | Correct |
+|---|---:|---:|
+| Claude Opus 5.6 alone | $26.85 | 51% |
+| **Claude Haiku 5.5 + Lore Dev** | **$0.65** | **92%** |
+
+Staying on your favourite model? It still gets cheaper:
+
+| Cost per 1,000 questions | Without | With Lore Dev | You save |
+|---|---:|---:|---:|
+| **Opus 5.6**, about past sessions | $35.74 | **$25.41** | **29%** |
+| **Sonnet 5.6**, about past sessions | $16.21 | **$9.07** | **44%** |
+| **Haiku 5.5**, about past sessions | $0.95 | **$0.77** | **19%** |
+| **Opus 5.6**, all questions | $26.85 | **$21.64** | **19%** |
+| **Sonnet 5.6**, all questions | $12.36 | **$9.30** | **25%** |
+| **Haiku 5.5**, all questions | $0.70 | **$0.65** | **7%** |
+
+<sub>API list prices, from our own 53-question project-memory test, where half the questions need memory. It doesn't cover writing code. <a href="docs/BENCHMARKS.md">How we tested</a></sub>
 
 ## The difference
 
