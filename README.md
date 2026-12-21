@@ -2,7 +2,7 @@
 
 **Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.2,%2011.6%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.3,%2012.3%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
 Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
 
@@ -65,7 +65,7 @@ Standard coding agents burn thousands of context tokens re-reading files every s
     "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent accept
     "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent revoke
     ```
-- **Automatic Over-The-Air Updates**: installed cells check this repo's latest release over HTTPS once a day (from any network or IP), verify every binary's SHA-256 before swapping, and restart the background service. Opt out with `"autoUpdate": false` in `%APPDATA%\lore-desktop\lore-config.json`. Manual commands:
+- **Automatic Over-The-Air Updates**: installed cells check this repo's latest release over HTTPS about once an hour (from any network or IP), verify the release signature and every binary's SHA-256 before swapping, then restart the background service, reconnect hook settings and refresh the tray icon with no action needed. Opt out with `"autoUpdate": false` in `%APPDATA%\lore-desktop\lore-config.json`. Manual commands:
   ```powershell
   "$env:USERPROFILE\.lore\bin\lore-cell.exe" check-update
   "$env:USERPROFILE\.lore\bin\lore-cell.exe" update
@@ -73,10 +73,10 @@ Standard coding agents burn thousands of context tokens re-reading files every s
 
 ---
 
-## Release Checksum (`v0.1.2`)
+## Release Checksum (`v0.1.3`)
 
-- **Binary**: `lore-cell-setup.exe` (`11.61 MB`, Windows x64 self-extracting bundle of all 8 SHA-256 verified binaries)
-- **SHA-256**: `baf8c0ca298bea06a8b34571b5f8b54b40e019e06a039ed38e3782886a9c2290`
+- **Binary**: `lore-cell-setup.exe` (`12.25 MB`, Windows x64 self-extracting bundle of all 9 SHA-256 verified binaries)
+- **SHA-256**: `7fa6908c9349d487e660abbd370788c676e554e424747053a1a63a094f3e650a`
 
 Verify in PowerShell:
 ```powershell
