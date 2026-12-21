@@ -2,7 +2,7 @@
 
 **Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.3,%2012.3%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.4,%2013.2%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
 Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
 
@@ -14,7 +14,7 @@ Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Code
 2. Run `lore-cell-setup.exe` (double-click or run from PowerShell — **no administrator UAC elevation, no Python, and no Node.js required**).
 
 In under **1 second (`~950 ms`)**, `lore-cell-setup.exe`:
-- Unpacks 8 native Rust `.exe` binaries (`lore.exe`, `lore-server.exe`, `lore-hook.exe`, `lore-mcp.exe`, `lore-cell.exe`, `lorejob.exe`, `lore-watch.exe`, `lore-extract-sandbox.exe`) into `%USERPROFILE%\.lore\bin`.
+- Unpacks 9 native Rust `.exe` binaries (`lore.exe`, `lore-server.exe`, `lore-hook.exe`, `lore-mcp.exe`, `lore-cell.exe`, `lorejob.exe`, `lore-watch.exe`, `lore-extract-sandbox.exe`, `lore-tray.exe`) into `%USERPROFILE%\.lore\bin`.
 - Starts the local multi-threaded SQLite WAL memory engine (`127.0.0.1:8099`) silently in the background (with automatic self-healing if your PC reboots).
 - Idempotently wires hooks and stdio MCP servers into **Claude Code** (`~/.claude/`), **Google Antigravity / Gemini CLI** (`~/.gemini/config/`), **OpenAI Codex** (`~/.codex/`), and **Cursor** (`~/.cursor/`).
 - Indexes your workspace `tools/` and `scripts/` in `<1 ms`, wraps local project docs/code (`.md`, `.rs`, `.py`, `.ts`, `.docx`, `.html`, `.eml`, `.zip`), mines `git` history and cross-file imports to weight core modules, and runs a local retrieval self-evaluation.
@@ -73,10 +73,10 @@ Standard coding agents burn thousands of context tokens re-reading files every s
 
 ---
 
-## Release Checksum (`v0.1.3`)
+## Release Checksum (`v0.1.4`)
 
-- **Binary**: `lore-cell-setup.exe` (`12.25 MB`, Windows x64 self-extracting bundle of all 9 SHA-256 verified binaries)
-- **SHA-256**: `7fa6908c9349d487e660abbd370788c676e554e424747053a1a63a094f3e650a`
+- **Binary**: `lore-cell-setup.exe` (`13.18 MB`, Windows x64 self-extracting bundle of all 9 SHA-256 verified binaries)
+- **SHA-256**: `606a426b3bbab34f329ca5cc5db504d9f344f37061cffb6d3201996522dfa0fc`
 
 Verify in PowerShell:
 ```powershell
