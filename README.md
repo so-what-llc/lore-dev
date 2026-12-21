@@ -94,13 +94,9 @@ We wrote the project-memory test ourselves, and some of its questions helped us 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[You work with<br>your agent] --> B[Lore Dev saves<br>what was decided]
-    B --> C[(Memory<br>on your PC)]
-    C --> D[You ask<br>something new]
-    D --> E[The right notes arrive<br>with your question]
-```
+1. **You work.** Lore Dev saves what you and your agent decided, on your PC.
+2. **You ask something new.** It finds the few notes that matter.
+3. **Your agent just knows.** The notes arrive with your question, before it starts searching.
 
 You don't have to write notes or tag anything. Lore Dev listens through your agent's own hooks and adds only what fits the question.
 
