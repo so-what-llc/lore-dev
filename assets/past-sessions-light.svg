@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" width="760" height="318" role="img" aria-label="Questions about past sessions answered correctly, without and with Lore Dev. Haiku 5.5: 4% to 85%. Sonnet 5.6: 2% to 100%. Opus 5.6: 0% to 100%." font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><rect width="760" height="318" rx="8" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#191919">Questions about past sessions answered correctly</text>
+<rect x="24" y="52" width="12" height="12" rx="3" fill="#b9bec5"/><text x="42" y="63" font-size="13" fill="#666666">Without Lore Dev</text><rect x="164" y="52" width="12" height="12" rx="3" fill="#257de0"/><text x="182" y="63" font-size="13" fill="#666666">With Lore Dev</text>
+<line x1="170" y1="84" x2="170" y2="296" stroke="#e4e4e4"/>
+<text x="156" y="120" font-size="14" text-anchor="end" fill="#191919">Claude Haiku 5.5</text>
+<path d="M170 92h16.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-16.0z" fill="#b9bec5"/>
+<text x="198.0" y="108" font-size="14" font-weight="400" fill="#191919">4%</text>
+<path d="M170 116h421.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-421.0z" fill="#257de0"/>
+<text x="603.0" y="132" font-size="14" font-weight="700" fill="#191919">85%</text>
+<text x="156" y="190" font-size="14" text-anchor="end" fill="#191919">Claude Sonnet 5.6</text>
+<path d="M170 162h6.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-6.0z" fill="#b9bec5"/>
+<text x="188.0" y="178" font-size="14" font-weight="400" fill="#191919">2%</text>
+<path d="M170 186h496.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-496.0z" fill="#257de0"/>
+<text x="678.0" y="202" font-size="14" font-weight="700" fill="#191919">100%</text>
+<text x="156" y="260" font-size="14" text-anchor="end" fill="#191919">Claude Opus 5.6</text>
+<text x="178.0" y="248" font-size="14" font-weight="400" fill="#191919">0%</text>
+<path d="M170 256h496.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-496.0z" fill="#257de0"/>
+<text x="678.0" y="272" font-size="14" font-weight="700" fill="#191919">100%</text></svg>

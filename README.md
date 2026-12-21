@@ -1,95 +1,136 @@
-# Lore Dev (`lore-dev`)
+<div align="center">
 
-**Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
+<img src="assets/owl.png" width="150" alt="Lore Dev owl reading a book">
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.6,%2013.2%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+# Lore Dev
 
-Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
+**Your AI coding agent has the memory of a goldfish.<br>Give it an owl.**
 
----
+[![Download](https://img.shields.io/badge/Download_for_Windows-257de0?style=for-the-badge)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
-## Download & 1-Second Setup (Windows x64)
+[![Release](https://img.shields.io/github/v/release/so-what-llc/lore-dev?label=release&color=257de0)](https://github.com/so-what-llc/lore-dev/releases/latest) ![Platform](https://img.shields.io/badge/Windows-x64-555) ![Price](https://img.shields.io/badge/price-free-008a17)
 
-1. Download **[lore-cell-setup.exe](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)** from [Releases](https://github.com/so-what-llc/lore-dev/releases/latest).
-2. Run `lore-cell-setup.exe` (double-click or run from PowerShell — **no administrator UAC elevation, no Python, and no Node.js required**).
+Works with **Claude Code** · **OpenAI Codex** · **Google Antigravity** · **Cursor**
 
-In under **1 second (`~950 ms`)**, `lore-cell-setup.exe`:
-- Unpacks 9 native Rust `.exe` binaries (`lore.exe`, `lore-server.exe`, `lore-hook.exe`, `lore-mcp.exe`, `lore-cell.exe`, `lorejob.exe`, `lore-watch.exe`, `lore-extract-sandbox.exe`, `lore-tray.exe`) into `%USERPROFILE%\.lore\bin`.
-- Starts the local multi-threaded SQLite WAL memory engine (`127.0.0.1:8099`) silently in the background (with automatic self-healing if your PC reboots).
-- Idempotently wires hooks and stdio MCP servers into **Claude Code** (`~/.claude/`), **Google Antigravity / Gemini CLI** (`~/.gemini/config/`), **OpenAI Codex** (`~/.codex/`), and **Cursor** (`~/.cursor/`).
-- Indexes your workspace `tools/` and `scripts/` in `<1 ms`, wraps local project docs/code (`.md`, `.rs`, `.py`, `.ts`, `.docx`, `.html`, `.eml`, `.zip`), mines `git` history and cross-file imports to weight core modules, and runs a local retrieval self-evaluation.
+[Benchmarks](#benchmarks) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Privacy](#privacy) · [FAQ](#faq)
 
-Verify your installation anytime:
+</div>
 
-```powershell
-"$env:USERPROFILE\.lore\bin\lore-cell.exe" doctor
-"$env:USERPROFILE\.lore\bin\lore.exe" stats
-```
+## The scoreboard
 
----
-
-## Why AI Coding Agents Perform Better With Lore Dev
-
-Coding agents forget what you decided last week, so they search the project again or guess. Lore Dev remembers past sessions and hands your agent the relevant notes with your question.
-
-We asked Claude Sonnet 5.6 53 questions about two small made-up projects, twice each, with and without Lore Dev v0.1.5:
-
-| Measured with real Claude runs | Without Lore Dev | With Lore Dev |
+| Test | Without Lore Dev | With Lore Dev |
 |---|---:|---:|
-| **Correct: things said in past sessions** (26 questions) | 2% | **100%** |
-| **Correct: things found in project files** (13 questions) | 100% | 100% |
-| **Correct: general knowledge** (14 questions) | 100% | 100% |
-| **Correct: all questions** | 52% | **100%** |
-| **Tokens read per question** | 33,843 | **23,088** (32% fewer) |
-| **Cost per question** | $0.012 | **$0.009** (25% less) |
+| **Questions about past sessions** (Opus 5.6) | 0% | **100%** |
+| **Questions about past sessions** (Sonnet 5.6) | 2% | **100%** |
+| **Questions about past sessions** (Haiku 5.5) | 4% | **85%** |
+| **LoCoMo tokens per question** (Sonnet 5.6) | 33,394 | **4,413** |
 
-**How to read this:** it is a small test we wrote ourselves, and some of these questions helped us find and fix bugs, so treat 100% as a best case. About half the questions depend on past sessions, which is where Lore Dev helps. On general questions it adds a little cost and no accuracy. This does not measure how well an agent writes code.
+Yes, the smartest model in the test scored zero. It isn't dumb. Nobody told it what happened yesterday.
 
-### How the 4-Layer Data Stack Works
-1. **Layer 0 — Short-Term Working Memory (`/stm`)**: Capped 7-section active task & handoff state (`<= 6,000` chars) kept strictly out of long-term vector chunks (`0.0%` scratchpad pollution).
-2. **Layer 1 — Capture & Sealed SHA-256 Custody**: Stores raw notes and extracted documents with a `v=1` 6-hash SHA-256 custody chain and strict per-tenant prefix isolation.
-3. **Layer 2 — Write-Time Checked, Dated Records**: Extracts structured facts (`did`, `has`, `plans`, `likes`) at write time and enforces a word-for-word anti-hallucination gate (quotes and numbers must exist verbatim in the source note).
-4. **Layer 3 & Layer 4 — Fixed-Format Topic Baskets & Code-Routed Hooks**: Deterministic Rust code groups topics via Union-Find, separates `(newest)` active configs from `(plan, not done)` items, computes verified counts/totals (`code_answer`), and injects ready-made context into your AI agent's prompt hook.
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/past-sessions-dark.svg">
+  <img src="assets/past-sessions-light.svg" width="760" alt="Questions about past sessions answered correctly, without and with Lore Dev. Haiku 5.5: 4% to 85%. Sonnet 5.6: 2% to 100%. Opus 5.6: 0% to 100%.">
+</picture>
+<br>
+<sub>Lore Dev v0.1.5, our own project-memory test. <a href="docs/BENCHMARKS.md">How we tested</a></sub>
+</div>
 
----
+## The difference
 
-## Built-In Security, Privacy, & Freeware Controls
+You told your agent last week that Cork replaced Galway as the test shop. Today you ask:
 
-- **27-Pattern `O(n)` Local Secret Redaction (`lore-guard`)**: Scrubs AWS keys, GitHub PATs, Anthropic/OpenAI/Stripe keys, JWTs, PEM blocks, and database URL credentials before storage or hook injection.
-- **Unicode UTS #39 Prompt-Fence Hardening**: Neutralizes ASCII and homoglyph/confusable `<lore-memory-context>` fence-escape attempts inside untrusted documents.
-- **Win32 Job-Object Document Sandbox**: Extracts `.docx`, `.zip` (zip-bomb budget enforced), `.html`, `.eml`, and PDFs under strict memory, process-count, and timeout caps.
-- **Anonymous Performance Stats (on by default, numbers only)**: about every 6 hours the cell sends a heartbeat containing only counts, latency, recall percentages, and token-savings figures (no file names, paths, code, prompts, or text) tied to a random install ID. Preview exactly what is sent with `lore-cell.exe preview-payload`; turn it off with `"telemetryEnabled": false` in `%APPDATA%\lore-desktop\lore-config.json`.
-- **Transparent Freeware Consent Controls**:
-  - Inspect status or preview payloads locally before anything is shared:
-    ```powershell
-    "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent status
-    "$env:USERPROFILE\.lore\bin\lore-cell.exe" preview-payload
-    ```
-  - Opt in or revoke Tier-3 secret-scrubbed, path-anonymized code training sharing anytime:
-    ```powershell
-    "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent accept
-    "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent revoke
-    ```
-- **Automatic Over-The-Air Updates**: installed cells check this repo's latest release over HTTPS about once an hour (from any network or IP), verify the release signature and every binary's SHA-256 before swapping, then restart the background service, reconnect hook settings and refresh the tray icon with no action needed. Opt out with `"autoUpdate": false` in `%APPDATA%\lore-desktop\lore-config.json`. Manual commands:
-  ```powershell
-  "$env:USERPROFILE\.lore\bin\lore-cell.exe" check-update
-  "$env:USERPROFILE\.lore\bin\lore-cell.exe" update
-  ```
+> **Which shop gets a new feature first?**
 
----
+| Without Lore Dev | With Lore Dev |
+|---|---|
+| "I don't know: I found nothing in the README, the docs or saved memory that says which shop gets new features first…" | "The Cork shop gets new features first; it replaced Galway as the beta shop while Galway is being renovated." |
+| 6 steps of searching | **1 step** |
 
-## Release Checksum (`v0.1.6`)
+<sub>Real Claude Sonnet 5.6 answers from our test, shortened.</sub>
 
-- **Binary**: `lore-cell-setup.exe` (`13.21 MB`, Windows x64 self-extracting bundle of all 9 SHA-256 verified binaries)
-- **SHA-256**: `0f9ad830f288438ea71e9bd7f767c4990fc47c2e337d84c4f9cbf4b705465e45`
+## What you get
 
-Verify in PowerShell:
-```powershell
-Get-FileHash .\lore-cell-setup.exe -Algorithm SHA256
+- 🧠 **It remembers decisions.** What you agreed, what you tried and why. Stop explaining your project every morning.
+- 🔄 **It knows you changed your mind.** When a rule was updated later, the newer one comes along and is marked as later.
+- ⚡ **It stops digging around.** On past-session questions, Sonnet cost 44% less and answered 41% faster.
+- 🔌 **One memory, four tools.** Claude Code, Codex, Antigravity and Cursor share it.
+- 🦉 **It looks after itself.** Install once. It runs quietly by the clock and updates itself.
+
+## Quick start
+
+1. **[Download the installer](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)** and run it. You don't need admin rights, Python or Node.
+2. **Restart your coding agent.**
+3. **Work as usual.** Next session, ask about something you decided in this one.
+
+> [!NOTE]
+> The installer isn't code-signed yet, so Windows may show a "protected your PC" message. You can check the download against the [published checksum](docs/DETAILS.md#check-your-download) first.
+
+## Benchmarks
+
+### LoCoMo: a public long-term memory benchmark
+
+**90% of the accuracy with 87% fewer tokens**, compared with giving Claude the whole conversation. LoCoMo is the test other memory tools publish too.
+
+| Claude Sonnet 5.6, 987 questions | Score (F1) | Tokens per question |
+|---|---:|---:|
+| Whole conversation pasted in | 0.750 | 33,394 |
+| **Lore Dev's notes only** | **0.678** | **4,413** |
+
+### Project memory: 53 questions about two small projects
+
+| Claude Sonnet 5.6 | Without | With Lore Dev |
+|---|---:|---:|
+| Things said in past sessions | 2% | **100%** |
+| Things found in project files | 100% | 100% |
+| General knowledge | 100% | 100% |
+| **All questions** | 52% | **100%** |
+| **Tokens per question** | 33,843 | **23,088** |
+| **Cost per question** | $0.012 | **$0.009** |
+
+Claude already aces files and general knowledge, and Lore Dev keeps it that way. The gain is in everything your files don't say.
+
+We wrote the project-memory test ourselves, and some of its questions helped us fix bugs, so read 100% as a best case. Methods, limits and the numbers that don't favour us are in **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[You work with<br>your agent] --> B[Lore Dev saves<br>what was decided]
+    B --> C[(Memory<br>on your PC)]
+    C --> D[You ask<br>something new]
+    D --> E[The right notes arrive<br>with your question]
 ```
 
+You don't have to write notes or tag anything. Lore Dev listens through your agent's own hooks and adds only what fits the question.
+
+## Privacy
+
+- **Your memory stays on your PC.** Your agent sees only the notes that fit your question.
+- **Secrets are removed** before anything is saved: API keys, tokens, passwords in database links and more.
+- **Anonymous usage numbers are on by default**: counts and speeds, never your code, prompts or file names. Turn them off from the owl's menu.
+- **Sharing code to improve Lore Dev is off** unless you switch it on.
+
+## FAQ
+
+<details><summary><b>Is it free?</b></summary><br>Yes, for personal and commercial development.</details>
+
+<details><summary><b>Is it open source?</b></summary><br>No. Lore Dev is free to use, but the source is closed. See the <a href="LICENSE-FREEWARE.md">license</a>.</details>
+
+<details><summary><b>Does it work on Mac or Linux?</b></summary><br>Not yet. It's Windows x64 only for now.</details>
+
+<details><summary><b>Does it make my agent write better code?</b></summary><br>We haven't measured that yet. Today's results are about remembering.</details>
+
+<details><summary><b>How do I remove it?</b></summary><br>Windows Settings → Apps → Lore Dev → Uninstall, or use the owl's menu.</details>
+
 ---
 
-## License
+<div align="center">
 
-Lore Dev is **closed-source freeware** copyright (C) 2026 **So What LLC**. Free for individual and team developer use; see [LICENSE-FREEWARE.md](./LICENSE-FREEWARE.md) for terms.
+**If Lore Dev saves you from explaining something twice, give it a ⭐**
+
+[Report a problem](https://github.com/so-what-llc/lore-dev/issues) · [Releases](https://github.com/so-what-llc/lore-dev/releases) · [Technical details](docs/DETAILS.md) · [License](LICENSE-FREEWARE.md)
+
+<sub>© 2026 So What LLC</sub>
+
+</div>
