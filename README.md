@@ -2,7 +2,7 @@
 
 **Persistent local-first memory, weighted Vault Knowledge Graph (VKG), 4-Layer Data Stack, and sub-millisecond script reuse for AI coding agents — built natively in Rust for Windows.**
 
-[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.0,%2011.6%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
+[![Download Latest Windows x64 Installer](https://img.shields.io/badge/Download-lore--cell--setup.exe%20(v0.1.1,%2011.6%20MB)-blue)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
 Works out of the box with **Claude Code**, **Google Antigravity**, **OpenAI Codex**, and **Cursor**.
 
@@ -64,7 +64,7 @@ Standard coding agents burn thousands of context tokens re-reading files every s
     "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent accept
     "$env:USERPROFILE\.lore\bin\lore-cell.exe" consent revoke
     ```
-- **Over-The-Air Updates**:
+- **Automatic Over-The-Air Updates**: installed cells check this repo's latest release over HTTPS once a day (from any network or IP), verify every binary's SHA-256 before swapping, and restart the background service. Opt out with `"autoUpdate": false` in `%APPDATA%\lore-desktop\lore-config.json`. Manual commands:
   ```powershell
   "$env:USERPROFILE\.lore\bin\lore-cell.exe" check-update
   "$env:USERPROFILE\.lore\bin\lore-cell.exe" update
@@ -72,10 +72,10 @@ Standard coding agents burn thousands of context tokens re-reading files every s
 
 ---
 
-## Release Checksum (`v0.1.0`)
+## Release Checksum (`v0.1.1`)
 
-- **Binary**: `lore-cell-setup.exe` (`11.57 MB`, Windows x64 self-extracting bundle of all 8 signed/verified binaries)
-- **SHA-256**: `c3dd2f21bc88441b19f01fb7a4deebcc06071a5a2ea635e2689d5af92c3169bb`
+- **Binary**: `lore-cell-setup.exe` (`11.61 MB`, Windows x64 self-extracting bundle of all 8 SHA-256 verified binaries)
+- **SHA-256**: `50692fd4384cf241abafb3ff934cfabc282d500402e8bafd8759a5292cfa1e31`
 
 Verify in PowerShell:
 ```powershell
