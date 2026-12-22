@@ -2,10 +2,10 @@
 
 ## Check your download
 
-SHA-256 of `lore-cell-setup.exe`, version `v0.1.7` (`13.21 MB`):
+SHA-256 of `lore-cell-setup.exe`, version `v0.1.8` (`13.45 MB`):
 
 ```
-dc8afa40d0ff47cd2596f93045cd98247e0af02afd24b0afd181c53d6b65a705
+201da2efd3fc2004f6a7165dbe112f9fb77cec582486f59841ec7bb2f71edd68
 ```
 
 ```powershell
@@ -17,6 +17,25 @@ Get-FileHash .\lore-cell-setup.exe -Algorithm SHA256
 - Nine programs in `%USERPROFILE%\.lore\bin`, and your memory in `%USERPROFILE%\.lore`.
 - A background service on `127.0.0.1:8099`, reachable only from your PC.
 - Hook and MCP entries for Claude Code, Codex, Antigravity and Cursor. Your other settings stay as they are.
+
+## The job queue
+
+Several AI sessions on one PC can start several full test suites at once. Lore Dev gives them one queue, shared by Claude Code, Codex, Antigravity and Cursor:
+
+- **Full `pytest` runs go to the queue.** A hook stops a bare full run and tells the agent which command to use. Single test files and quick commands run as usual.
+- **Agents know how to use it.** Each tool gets short instructions when it connects to Lore Dev, so an agent can also queue builds, training and benchmarks.
+- **It steps aside for you.** While you use the PC for something heavy, queued jobs wait and then carry on by themselves.
+- **It is only a queue.** Jobs start one after another when there is enough memory. Nothing is uploaded.
+
+Codex asks you to approve a new hook once: type `/hooks` in Codex.
+
+```powershell
+& "$env:USERPROFILE\.lore\bin\lorejob.exe" run local-suite -- python -m pytest -q
+& "$env:USERPROFILE\.lore\bin\lorejob.exe" list
+& "$env:USERPROFILE\.lore\bin\lorejob.exe" --help
+```
+
+`list` shows what runs, what waits and why. `cancel` takes a waiting job out, `stop` ends a running one with everything it started.
 
 ## Commands
 
@@ -39,6 +58,7 @@ In `%APPDATA%\lore-desktop\lore-config.json`:
 |---|---|
 | `"autoUpdate": false` | Stops automatic updates |
 | `"telemetryEnabled": false` | Stops anonymous usage numbers |
+| `"queueHook": false` | Lets full test runs start without the queue |
 
 ## Updates
 

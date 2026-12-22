@@ -1,6 +1,6 @@
 # How we tested Lore Dev
 
-All results come from real Claude runs on 21 December 2026 with Lore Dev v0.1.5 at its default settings.
+All results come from real Claude runs on 21 December 2026 at default settings, with Lore Dev v0.1.5 unless a section says otherwise.
 
 ## LoCoMo
 
@@ -22,6 +22,28 @@ All results come from real Claude runs on 21 December 2026 with Lore Dev v0.1.5 
 - **Cost:** pasting the whole conversation was cheaper here. All of a conversation's questions were asked back to back, so nearly all of it was billed at the discounted cached rate.
 - **Weakest area:** questions that combine several facts. That's what we're working on next.
 - **Comparing with other products:** published LoCoMo scores often use other models, questions or an AI judge, so they aren't directly comparable with these.
+
+## Against Mem0
+
+[Mem0](https://github.com/mem0ai/memory-benchmarks) publishes its LoCoMo answers together with the prompts it uses to answer and to judge. We ran Lore Dev v0.1.8 through the same prompts and compared question by question.
+
+| LoCoMo conversations 5 to 9, 778 questions | Lore Dev v0.1.8 | Mem0, published answers |
+|---|---:|---:|
+| **Correct** | **723 (92.9%)** | **725 (93.2%)** |
+| Only this one was right | 34 | 36 |
+
+| Lore Dev v0.1.8, by type | Correct |
+|---|---:|
+| Single fact | 411 of 423 (97.2%) |
+| Several facts combined | 125 of 140 (89.3%) |
+| Dates and times | 145 of 165 (87.9%) |
+| Open-ended | 42 of 50 (84.0%) |
+
+- **It's a tie.** A difference this small is chance.
+- **Setup:** Claude Sonnet 5.6 wrote our answers and judged both sides. We did not run Mem0 ourselves; its answers are the ones it published.
+- **Fair split:** we improved v0.1.8 on conversations 0 to 4 only, and wrote down the plan before running 5 to 9 once.
+- **Against our older version:** on the 706 of these questions that v0.1.6 had also answered, v0.1.8 got 654 right and v0.1.6 got 615.
+- **Not the same score as above:** this one is an AI judge's yes or no, the LoCoMo table above is word overlap (F1).
 
 ## Project memory
 

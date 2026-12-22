@@ -77,6 +77,7 @@ You told your agent last week that Cork replaced Galway as the test shop. Today 
 - 🔄 **It knows you changed your mind.** When a rule was updated later, the newer one comes along and is marked as later.
 - ⚡ **It stops digging around.** On past-session questions, Sonnet cost 44% less and answered 41% faster.
 - 🔌 **One memory, four tools.** Claude Code, Codex, Antigravity and Cursor share it.
+- 🚦 **Your agents take turns.** Five sessions, five full test suites, one PC on its knees? Not anymore: heavy jobs from every tool wait in [one queue](docs/DETAILS.md#the-job-queue), and step aside while you're using the PC for something heavy yourself.
 - 🦉 **It looks after itself.** Install once. It runs quietly by the clock and updates itself.
 
 ## Quick start
@@ -98,6 +99,15 @@ You told your agent last week that Cork replaced Galway as the test shop. Today 
 |---|---:|---:|
 | Whole conversation pasted in | 0.750 | 33,394 |
 | **Lore Dev's notes only** | **0.678** | **4,413** |
+
+### Against Mem0, on Mem0's own test
+
+| Same 778 questions, same judge | Correct |
+|---|---:|
+| Mem0's published answers | 93.2% |
+| **Lore Dev v0.1.8** | **92.9%** |
+
+A dead heat with the big name: we won 34 questions, they won 36. Ours runs on your PC. [How we tested](docs/BENCHMARKS.md#against-mem0)
 
 ### Project memory: 53 questions about two small projects
 
