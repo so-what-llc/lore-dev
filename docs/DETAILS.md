@@ -2,10 +2,10 @@
 
 ## Check your download
 
-SHA-256 of `lore-cell-setup.exe`, version `v0.1.9` (`13.45 MB`):
+SHA-256 of `lore-cell-setup.exe`, version `v0.1.10` (`13.45 MB`):
 
 ```
-7e4ec80430126f29cce641b47b4251b9c1b8ab4ab383702ac5b1b0d05202b0f8
+e0651399bfc69768b33b697a6e6009df1452d2837fe0fdda6d5ee9fb210d0533
 ```
 
 ```powershell
