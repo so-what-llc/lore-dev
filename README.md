@@ -82,6 +82,14 @@ You told your agent last week that Cork replaced Galway as the test shop. Today 
 
 ## Quick start
 
+Paste this into PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/so-what-llc/lore-dev/main/install.ps1 | iex
+```
+
+Or do it by hand:
+
 1. **[Download the installer](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)** and run it. You don't need admin rights, Python or Node.
 2. **Restart your coding agent.**
 3. **Work as usual.** Next session, ask about something you decided in this one.
