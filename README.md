@@ -8,7 +8,7 @@
 
 [![Download](https://img.shields.io/badge/Download_for_Windows-257de0?style=for-the-badge)](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)
 
-[![Release](https://img.shields.io/github/v/release/so-what-llc/lore-dev?label=release&color=257de0)](https://github.com/so-what-llc/lore-dev/releases/latest) ![Platform](https://img.shields.io/badge/Windows-x64-555) ![Price](https://img.shields.io/badge/price-free-008a17)
+[![Release](https://img.shields.io/github/v/release/so-what-llc/lore-dev?label=release&color=257de0)](https://github.com/so-what-llc/lore-dev/releases/latest) ![Windows](https://img.shields.io/badge/Windows-x64-555) ![Mac and Linux](https://img.shields.io/badge/Mac_%26_Linux-early_version-555) ![Price](https://img.shields.io/badge/price-free-008a17)
 
 Works with **Claude Code** · **OpenAI Codex** · **Google Antigravity** · **Cursor**
 
@@ -82,20 +82,26 @@ You told your agent last week that Cork replaced Galway as the test shop. Today 
 
 ## Quick start
 
-Paste this into PowerShell:
+**Windows:** paste this into PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/so-what-llc/lore-dev/main/install.ps1 | iex
 ```
 
-Or do it by hand:
+**Mac and Linux (early version):** paste this into a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/so-what-llc/lore-dev/main/install.sh | sh
+```
+
+Prefer clicking? On Windows:
 
 1. **[Download the installer](https://github.com/so-what-llc/lore-dev/releases/latest/download/lore-cell-setup.exe)** and run it. You don't need admin rights, Python or Node.
 2. **Restart your coding agent.**
 3. **Work as usual.** Next session, ask about something you decided in this one.
 
 > [!NOTE]
-> The installer isn't code-signed yet, so Windows may show a "protected your PC" message. You can check the download against the [published checksum](docs/DETAILS.md#check-your-download) first.
+> The Windows installer isn't code-signed yet, so Windows may show a "protected your PC" message. You can check the download against the [published checksum](docs/DETAILS.md#check-your-download) first.
 
 ## Benchmarks
 
@@ -144,7 +150,7 @@ You don't have to write notes or tag anything. Lore Dev listens through your age
 
 - **Your memory stays on your PC.** Your agent sees only the notes that fit your question.
 - **Secrets are removed** before anything is saved: API keys, tokens, passwords in database links and more.
-- **Anonymous usage numbers are on by default**: counts and speeds, never your code, prompts or file names. Turn them off from the owl's menu.
+- **Anonymous usage numbers are on by default**: counts and speeds, never your code, prompts or file names. Turn them off from the owl's menu, or [in the settings](docs/DETAILS.md#settings).
 - **Sharing code to improve Lore Dev is off** unless you switch it on.
 
 ## FAQ
@@ -153,11 +159,11 @@ You don't have to write notes or tag anything. Lore Dev listens through your age
 
 <details><summary><b>Is it open source?</b></summary><br>No. Lore Dev is free to use, but the source is closed. See the <a href="LICENSE-FREEWARE.md">license</a>.</details>
 
-<details><summary><b>Does it work on Mac or Linux?</b></summary><br>Not yet. It's Windows x64 only for now.</details>
+<details><summary><b>Does it work on Mac or Linux?</b></summary><br>Yes, as an early version. We tested it on 64-bit Linux. The Mac (macOS 11 or later) and ARM Linux versions are built but haven't been run on real machines yet, so <a href="https://github.com/so-what-llc/lore-dev/issues">tell us</a> how it goes. There is no owl in the menu bar yet; you use it <a href="docs/DETAILS.md#mac-and-linux">from the terminal</a>.</details>
 
 <details><summary><b>Does it make my agent write better code?</b></summary><br>We haven't measured that yet. Today's results are about remembering.</details>
 
-<details><summary><b>How do I remove it?</b></summary><br>Windows Settings → Apps → Lore Dev → Uninstall, or use the owl's menu.</details>
+<details><summary><b>How do I remove it?</b></summary><br>Windows Settings → Apps → Lore Dev → Uninstall, or use the owl's menu. On Mac and Linux, run <code>~/.lore/bin/lore-cell uninstall</code>.</details>
 
 ---
 
